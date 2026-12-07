@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05060f">
+<title>Suraiya+Salma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="orbs" aria-hidden="true"><i></i><i></i></div>
+
+
+<aside id="drawer" class="drawer glass" aria-label="Projects">
+  <div class="dh"><strong class="bs">Suraiya+Salma</strong><button class="ib" data-a="closeDrawer" aria-label="Close"><i data-ic="x"></i></button></div>
+  <button class="btn p block" data-a="newProject"><i data-ic="plus"></i><span data-t="newProject"></span></button>
+  <h3 class="dt" data-t="history"></h3>
+  <ul id="plist" class="plist"></ul>
+  <p id="noP" class="tiny hidden" data-t="noProjects"></p>
+</aside>
+<div id="scrim" class="scrim" data-a="closeDrawer"></div>
+
+<main class="shell">
+  <header class="top">
+    <button class="ib" data-a="openDrawer" aria-label="Menu"><i data-ic="menu"></i></button>
+    <div class="modes" role="tablist"><button role="tab" data-mode="gosuraiya" class="on">এআই সুরাইয়া</button><button role="tab" data-mode="salma">সালমা AI</button></div>
+    <div class="tr"><button class="pill" id="langBtn" data-a="toggleLang" aria-label="Language">EN</button><button class="ib" data-a="openSettings" aria-label="Settings"><i data-ic="sliders"></i></button></div>
+  </header>
+
+  <section id="chat" class="chat">
+    <div id="welcome" class="welcome"><div class="logo">S+S</div><h1>Welcome to Suraiya+Salma</h1><p>আপনার আইডিয়া বলুন, আমি সেটিকে বাস্তবে তৈরি করতে সাহায্য করব।</p></div>
+    <div id="msgs" class="msgs" aria-live="polite"></div>
+  </section>
+
+  <footer class="cw">
+    <div id="att" class="att hidden"></div>
+    <div class="comp glass">
+      <button class="ib r" data-a="pickFile" aria-label="Attach"><i data-ic="plus"></i></button>
+      <input id="file" type="file" hidden multiple accept="image/*,application/pdf,.txt,.md,.csv,.json,.html,.css,.js,.xml">
+      <textarea id="input" rows="1" maxlength="100000"></textarea>
+      <button class="ib r" id="mic" data-a="mic" aria-label="Voice"><i data-ic="mic"></i></button>
+      <button class="ib r send" id="send" data-a="send" aria-label="Send"><i data-ic="send"></i></button>
+    </div>
+  </footer>
+</main>
+
+<!-- Settings / API Locker -->
+<section id="settings" class="ov hidden" role="dialog" aria-modal="true">
+  <div class="sheet glass">
+    <div class="sh"><h2 data-t="settings"></h2><button class="ib" data-a="closeSettings" aria-label="Close"><i data-ic="x"></i></button></div>
+    <div class="panel">
+      <div class="ph"><h3>🔐 <span data-t="locker"></span></h3><span id="stat" class="st off" data-t="notConnected"></span></div>
+      <div id="vaultLocked">
+        <p class="tiny" id="vaultInfo"></p>
+        <label class="lbl" for="pin" id="pinLbl"></label>
+        <input id="pin" class="f" type="password" inputmode="numeric" autocomplete="off">
+        <input id="pin2" class="f hidden" type="password" inputmode="numeric" autocomplete="off" style="margin-top:8px">
+        <div class="br"><button class="btn p" data-a="unlock" id="unlockBtn"></button><button class="btn d hidden" data-a="resetVault" id="resetBtn" data-t="resetLocker"></button></div>
+      </div>
+      <div id="vaultOpen" class="hidden">
+        <label class="lbl" for="engine" data-t="engine"></label>
+        <select id="engine" class="f"></select>
+        <label class="lbl" for="voiceSel" data-t="voiceLbl"></label>
+        <div class="br" style="margin-bottom:6px"><select id="voiceSel" class="f" style="flex:1"></select><button id="voicePrev" class="btn g" data-a="previewVoice" data-t="voicePrev"></button></div>
+        <label class="lbl" data-t="savedKeys"></label>
+        <div id="provList"></div>
+        <label class="lbl" for="kNew" data-t="newKeyLbl"></label>
+        <input id="kNew" class="f" type="password" autocomplete="off" spellcheck="false" placeholder="AIza… · sk-… · sk-ant-… · sk-or-… · gsk_…" disabled>
+        <div class="br">
+          <button class="btn g" data-a="connect" data-t="connect"></button>
+          <button class="btn g" data-a="editKeys" data-t="editKeys"></button>
+          <button class="btn p" data-a="saveKeys" id="saveKeys" disabled data-t="saveKeys"></button>
+          <button class="btn g" data-a="testKey" data-t="testKey"></button>
+        </div>
+        <p id="kmsg" class="msg" role="status"></p>
+        <p class="tiny" data-t="lockNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Preview -->
+<section id="pv" class="ov full hidden" role="dialog" aria-modal="true" aria-label="Preview">
+  <div class="pbar glass">
+    <button class="ib" data-a="closePreview" aria-label="Close"><i data-ic="x"></i></button>
+    <div class="dev"><button data-dev="mobile" aria-label="Mobile"><i data-ic="phone"></i></button><button data-dev="tablet" aria-label="Tablet"><i data-ic="tablet"></i></button><button data-dev="desktop" class="on" aria-label="Desktop"><i data-ic="desktop"></i></button></div>
+    <div class="tr"><button class="ib" data-a="reloadPreview" aria-label="Reload"><i data-ic="refresh"></i></button><button class="ib" data-a="openTab" aria-label="Open in new tab"><i data-ic="ext"></i></button></div>
+  </div>
+  <div id="stageV" class="stage-v desktop"><iframe id="pf" title="Preview" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe></div>
+</section>
+
+<!-- Editor -->
+<section id="ed" class="ov full hidden" role="dialog" aria-modal="true" aria-label="Edit">
+  <div class="pbar glass">
+    <button class="ib" data-a="closeEditor" aria-label="Close"><i data-ic="x"></i></button>
+    <input id="ptitle" class="f tf" maxlength="120" aria-label="Project name">
+    <button class="btn p" data-a="saveEditor"><i data-ic="save"></i><span data-t="saveChanges"></span></button>
+  </div>
+  <div id="tabs" class="tabs"></div>
+  <textarea id="code" class="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+</section>
+
+<!-- Export -->
+<section id="ex" class="ov hidden" role="dialog" aria-modal="true">
+  <div class="sheet glass">
+    <div class="sh"><h2 data-t="exportProject"></h2><button class="ib" data-a="closeExport" aria-label="Close"><i data-ic="x"></i></button></div>
+    <div class="br">
+      <button class="btn p" data-a="zip"><i data-ic="box"></i> <span data-t="zipAll"></span></button>
+      <button class="btn g" data-a="dlSingle" data-t="singleFile"></button>
+      <button class="btn g" data-a="dlHtml">index.html</button><button class="btn g" data-a="dlCss">style.css</button><button class="btn g" data-a="dlJs">script.js</button>
+    </div>
+    <div class="panel"><h3 data-t="pagesTitle"></h3><ol class="steps" id="pagesSteps"></ol></div>
+  </div>
+</section>
+<section id="vp" class="ov full hidden" role="dialog" aria-modal="true" aria-label="Video">
+  <div class="pbar glass">
+    <button class="ib" data-a="vClose" aria-label="Close"><i data-ic="x"></i></button>
+    <b id="vTitle" class="vt"></b>
+    <button class="btn p" data-a="vDownload" id="vDl"><i data-ic="dl"></i><span data-t="vDownload"></span></button>
+  </div>
+  <div class="vstage"><canvas id="vCanvas" width="1280" height="720"></canvas><div id="vStatus" class="vstatus" role="status"></div></div>
+  <div class="vctl glass">
+    <button class="ib" id="vPlay" data-a="vToggle" aria-label="Play/Pause"></button>
+    <button class="ib" data-a="vRestart" aria-label="Restart"><i data-ic="refresh"></i></button>
+    <div class="vbar"><i id="vFill"></i></div><small id="vTime">0:00</small>
+    <select id="vVoice" class="f sm" aria-label="Voice"></select>
+    <select id="vMood" class="f sm" aria-label="Music"><option value="happy">🎵 Happy</option><option value="calm">🌿 Calm</option><option value="epic">🔥 Epic</option><option value="tech">⚡ Tech</option><option value="emotional">💙 Emotional</option><option value="off">🔇 Off</option></select>
+    <label class="chk"><input type="checkbox" id="vCaps" checked> <span data-t="vCaps"></span></label>
+  </div>
+</section>
+<section id="vs" class="ov hidden" role="dialog" aria-modal="true">
+  <div class="sheet glass">
+    <div class="sh"><h2 data-t="vScript"></h2><button class="ib" data-a="closeScript" aria-label="Close"><i data-ic="x"></i></button></div>
+    <label class="lbl" for="vsTitle" data-t="vTitleLbl"></label><input id="vsTitle" class="f" maxlength="120">
+    <div id="vsList"></div>
+    <div class="br"><button class="btn p" data-a="saveScript" data-t="vSaveScript"></button><button class="btn g" data-a="closeScript" data-t="cancel"></button></div>
+  </div>
+</section>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
